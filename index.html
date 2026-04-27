@@ -1,229 +1,408 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio — Dark Rain</title>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Noto+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farell Giekady — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-<canvas id="rain-canvas"></canvas>
-<div class="atmos"></div>
+<!-- Rain canvas -->
+<canvas id="rain"></canvas>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">PORTFOLIO</div>
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">FG<span class="dot">.</span></div>
   <ul class="nav-links">
-    <li><a href="#bio">Biodata</a></li>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Skill</a></li>
     <li><a href="#experience">Pengalaman</a></li>
-    <li><a href="#achievements">Prestasi</a></li>
+    <li><a href="#projects">Project</a></li>
     <li><a href="#certificates">Sertifikat</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Kontak</a></li>
   </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
 
 <!-- HERO -->
-<section id="hero" style="max-width:100%;padding-top:120px;">
-  <div class="hero-avatar-wrap">
-    <div class="avatar-glow"></div>
-    <div class="avatar-ring" id="avatar-ring">
-      <div class="avatar-placeholder" id="avatar-display">🎭</div>
+<section class="hero" id="hero">
+  <div class="hero-bg-text">FARELL</div>
+  <div class="hero-content">
+    <div class="hero-avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-ring ring2"></div>
+      <img src="1777041066215_image.png" alt="Farell Giekady" class="hero-avatar" />
+      <div class="avatar-status"><span class="pulse"></span>Available</div>
     </div>
-    <div style="text-align:center;margin-top:14px;">
-      <label class="add-btn" style="display:inline-block;">
-        ↑ Upload Foto
-        <input type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
-      </label>
-    </div>
-  </div>
-
-  <div class="hero-text">
-    <div class="hero-tag">// Siap untuk dunia</div>
-    <h1 class="hero-name" contenteditable="true">Farell <span>Giekady</span></h1>
-    <div class="hero-role" contenteditable="true">Full Stack Developer · UI/UX Designer</div>
-    <blockquote class="hero-quote" contenteditable="true">"Dalam keheningan hujan, lahir kode yang paling jernih."</blockquote>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num" contenteditable="true">12</div>
-        <div class="stat-label">Proyek</div>
+    <div class="hero-text">
+      <p class="hero-greeting">こんにちは — Hello</p>
+      <h1 class="hero-name">Farell<br/><span>Giekady</span></h1>
+      <div class="hero-role">
+        <span class="role-bracket">&lt;</span>
+        <span class="typed-text" id="typedText">Web Developer</span>
+        <span class="role-bracket">/&gt;</span>
       </div>
-      <div class="stat-item">
-        <div class="stat-num" contenteditable="true">5</div>
-        <div class="stat-label">Prestasi</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" contenteditable="true">3</div>
-        <div class="stat-label">Tahun Exp</div>
+      <p class="hero-tagline">Membangun pengalaman digital yang tak terlupakan,<br/>satu baris kode dalam satu waktu.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">Lihat Project</a>
+        <a href="#contact" class="btn-outline">Hubungi Saya</a>
       </div>
     </div>
   </div>
-</section>
-
-<!-- BIO -->
-<section id="bio" style="background:linear-gradient(to right,rgba(6,17,30,0.5),transparent);border-top:1px solid var(--border-glow);">
-  <div class="section-header">
-    <div class="section-title">Biodata</div>
-    <div class="section-line"></div>
-  </div>
-  <div class="bio-grid">
-    <div class="bio-item"><div class="bio-key">Nama Lengkap</div><div class="bio-val" contenteditable="true">Nama Lengkap Kamu</div></div>
-    <div class="bio-item"><div class="bio-key">Tanggal Lahir</div><div class="bio-val" contenteditable="true">01 Januari 2000</div></div>
-    <div class="bio-item"><div class="bio-key">Asal</div><div class="bio-val" contenteditable="true">Jakarta, Indonesia</div></div>
-    <div class="bio-item"><div class="bio-key">Status</div><div class="bio-val" contenteditable="true">Mahasiswa / Freelancer</div></div>
-    <div class="bio-item"><div class="bio-key">Pendidikan</div><div class="bio-val" contenteditable="true">S1 Teknik Informatika</div></div>
-    <div class="bio-item"><div class="bio-key">Universitas</div><div class="bio-val" contenteditable="true">Universitas ...</div></div>
-    <div class="bio-item"><div class="bio-key">Bidang Minat</div><div class="bio-val" contenteditable="true">Web Dev · AI · Cybersecurity</div></div>
-    <div class="bio-item"><div class="bio-key">Bahasa</div><div class="bio-val" contenteditable="true">Indonesia · English</div></div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-header">
-    <div class="section-title">Pengalaman</div>
-    <div class="section-line"></div>
-  </div>
-  <div class="timeline" id="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="tl-period" contenteditable="true">2023 — SEKARANG</div>
-      <div class="tl-title" contenteditable="true">Frontend Developer</div>
-      <div class="tl-place" contenteditable="true">PT. Nama Perusahaan · Jakarta</div>
-      <div class="tl-desc" contenteditable="true">Merancang dan membangun antarmuka web yang responsif dan interaktif menggunakan React dan Tailwind CSS. Berkolaborasi dengan tim backend untuk integrasi API dan meningkatkan performa halaman hingga 40%.</div>
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-label">// 01 — TENTANG SAYA</div>
+  <div class="about-grid">
+    <div class="about-card glass">
+      <div class="about-photo-wrap">
+        <img src="1777041066215_image.png" alt="Farell" class="about-photo"/>
+        <div class="photo-frame"></div>
+      </div>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="tl-period" contenteditable="true">2022 — 2023</div>
-      <div class="tl-title" contenteditable="true">UI/UX Designer Intern</div>
-      <div class="tl-place" contenteditable="true">Startup ABC · Remote</div>
-      <div class="tl-desc" contenteditable="true">Membuat wireframe, prototipe, dan desain antarmuka menggunakan Figma. Melakukan riset pengguna dan usability testing untuk menghasilkan produk yang user-friendly.</div>
+    <div class="about-info">
+      <h2 class="section-title">Bio <span>Data</span></h2>
+      <div class="bio-table">
+        <div class="bio-row"><span class="bio-key">Nama Lengkap</span><span class="bio-val">Farell Giekady</span></div>
+        <div class="bio-row"><span class="bio-key">Tanggal Lahir</span><span class="bio-val">29-Maret-2010</span></div>
+        <div class="bio-row"><span class="bio-key">Domisili</span><span class="bio-val">Indonesia</span></div>
+        <div class="bio-row"><span class="bio-key">Email</span><span class="bio-val">treecamat@email.com</span></div>
+        <div class="bio-row"><span class="bio-key">Bidang</span><span class="bio-val">Web Developer</span></div>
+       <div class="bio-row"><span class="bio-key">Sekolah</span><span class="bio-val">SMK NEGERI 1 CIOMAS</span></div>
+        <div class="bio-row"><span class="bio-key">Status</span><span class="bio-val status-open">🟢 Open to Work</span></div>
+      </div>
+      <div class="about-hobi">
+        <h3>Hobi</h3>
+        <div class="hobi-list">
+          <div class="hobi-chip">🎮 Gaming</div>
+          <div class="hobi-chip">💻 Coding</div>
+          <div class="hobi-chip">🌧️ Anime</div>
+          <div class="hobi-chip">🎧 Music</div>
+          <div class="hobi-chip">📚 Belajar</div>
+        </div>
+      </div>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="tl-period" contenteditable="true">2021 — 2022</div>
-      <div class="tl-title" contenteditable="true">Web Developer Freelance</div>
-      <div class="tl-place" contenteditable="true">Mandiri</div>
-      <div class="tl-desc" contenteditable="true">Mengembangkan website portofolio, landing page, dan sistem informasi sederhana untuk klien UMKM. Menggunakan HTML, CSS, JavaScript, dan PHP/MySQL.</div>
-    </div>
-  </div>
-  <button class="add-btn" onclick="addExperience()">+ Tambah Pengalaman</button>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements" style="background:linear-gradient(to right,rgba(6,17,30,0.5),transparent);border-top:1px solid var(--border-glow);">
-  <div class="section-header">
-    <div class="section-title">Prestasi</div>
-    <div class="section-line"></div>
-  </div>
-  <div class="achievements-grid" id="ach-grid">
-    <div class="achievement-card">
-      <div class="ach-rank" contenteditable="true">01</div>
-      <div class="ach-title" contenteditable="true">Juara 1 Hackathon Nasional</div>
-      <div class="ach-event" contenteditable="true">National Tech Fest · Indonesia</div>
-      <div class="ach-year" contenteditable="true">2024</div>
-    </div>
-    <div class="achievement-card">
-      <div class="ach-rank" contenteditable="true">02</div>
-      <div class="ach-title" contenteditable="true">Best Paper Award</div>
-      <div class="ach-event" contenteditable="true">Seminar Nasional IT · Bandung</div>
-      <div class="ach-year" contenteditable="true">2023</div>
-    </div>
-    <div class="achievement-card">
-      <div class="ach-rank" contenteditable="true">03</div>
-      <div class="ach-title" contenteditable="true">Finalis INAICTA</div>
-      <div class="ach-event" contenteditable="true">Indonesia ICT Award · Jakarta</div>
-      <div class="ach-year" contenteditable="true">2023</div>
-    </div>
-    <div class="achievement-card">
-      <div class="ach-rank" contenteditable="true">04</div>
-      <div class="ach-title" contenteditable="true">Scholarship Awardee</div>
-      <div class="ach-event" contenteditable="true">Beasiswa Prestasi Akademik</div>
-      <div class="ach-year" contenteditable="true">2022</div>
-    </div>
-  </div>
-  <button class="add-btn" onclick="addAchievement()">+ Tambah Prestasi</button>
-</section>
-
-<!-- SERTIFIKAT -->
-<section id="certificates">
-  <div class="section-header">
-    <div class="section-title">Sertifikat</div>
-    <div class="section-line"></div>
-  </div>
-  <label class="cert-upload-area" id="cert-drop">
-    <input type="file" accept="image/*" multiple onchange="handleCertUpload(this)">
-    <div class="upload-icon">⬡</div>
-    <div class="upload-text">Klik atau drag foto sertifikat ke sini</div>
-    <div style="margin-top:8px;font-size:0.75rem;color:var(--text-dim);letter-spacing:1px;">JPG / PNG / WEBP</div>
-  </label>
-  <div class="cert-gallery" id="cert-gallery">
-    <!-- Sertifikat akan muncul di sini -->
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" style="background:linear-gradient(to right,rgba(6,17,30,0.5),transparent);border-top:1px solid var(--border-glow);">
-  <div class="section-header">
-    <div class="section-title">Skills</div>
-    <div class="section-line"></div>
+<section class="section" id="skills">
+  <div class="section-label">// 02 — KEAHLIAN</div>
+  <h2 class="section-title">Tech <span>Stack</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card glass" data-skill="HTML5" data-val="95">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+      <div class="skill-pct">95%</div>
+    </div>
+    <div class="skill-card glass" data-skill="CSS3" data-val="88">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+      <div class="skill-pct">88%</div>
+    </div>
+    <div class="skill-card glass" data-skill="JavaScript" data-val="82">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
+      <div class="skill-pct">82%</div>
+    </div>
+    <div class="skill-card glass" data-skill="React" data-val="75">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+      <div class="skill-pct">75%</div>
+    </div>
+    <div class="skill-card glass" data-skill="Node.js" data-val="70">
+      <div class="skill-icon">🟢</div>
+      <div class="skill-name">Node.js</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+    <div class="skill-card glass" data-skill="Git" data-val="85">
+      <div class="skill-icon">🔀</div>
+      <div class="skill-name">Git</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
   </div>
-  <div class="skills-grid" id="skills-grid">
-    <div class="skill-item"><div class="skill-pct">90%</div><div class="skill-name">HTML / CSS</div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">85%</div><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">80%</div><div class="skill-name">React.js</div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">75%</div><div class="skill-name">Node.js</div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">70%</div><div class="skill-name">Python</div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">88%</div><div class="skill-name">Figma / UI/UX</div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">72%</div><div class="skill-name">MySQL / PostgreSQL</div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div>
-    <div class="skill-item"><div class="skill-pct">65%</div><div class="skill-name">Git / DevOps</div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-label">// 03 — PENGALAMAN</div>
+  <h2 class="section-title">Perjalanan <span>Saya</span></h2>
+  <div class="timeline">
+    <div class="tl-item" data-aos>
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-card glass">
+        <div class="tl-year">Januari-Mei 2026</div>
+        <h3>Mengikuti program beasiswa dicoding</h3>
+        <p>Perjalanan saya selama mengikuti program beasiswa dicoding banyak hal yang saya dapatkan,disana saya
+          mendapatkan ilmu yang sangat berguna,disana saya di ajarkan tentang financial,
+          belajar memulai Dasar Pemrograman untuk Menjadi Pengembang Software,Pengenalan ke Logika Pemrograman (Programming Logic 101),
+          Belajar Dasar Cloud dan Gen AI di AWS,Belajar Dasar Pemrograman Web,Belajar Dasar Pemrograman JavaScript,
+          Belajar Membuat Front-End Web untuk Pemula,Belajar Membuat Aplikasi Web dengan React,Belajar Back-End Pemula dengan JavaScript
+.</p>
+      </div>
+    </div>
+    <div class="tl-item" data-aos>
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-card glass">
+        <div class="tl-year">2025</div>
+        <h3>Juara 2 Sosio Drama PMR</h3>
+        <p>Saya mendapatkan juara 2 dalam lomba sosio drama yang di adakan oleh palang merah indonesia tingkat wira, lomba ini di adakan di tingkat jawa barat, saya sangat senang bisa mendapatkan juara 2 dalam lomba ini.</p>
+      </div>
+    </div>
+    <div class="tl-item" data-aos>
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-card glass">
+        <div class="tl-year">2025</div>
+        <h3>Memulai Karir sebagai Web Developer</h3>
+        <p>Saya memulai menjadi web developer pada tahun 2025,Saya masuk sekolah di SMK NEGERI 1 CIOMAS dengan jurusan PPLG(Pengembangan Perangkat Lunak dan Gim),
+          saya mulai awal awal belajar tentang pemograman pada saya masuk sekolah, saya mulai belajar tentang HTML,css,js</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-label">// 04 — PROJECT</div>
+  <h2 class="section-title">Karya <span>Saya</span></h2>
+  <div class="projects-grid">
+
+    <div class="proj-card glass">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div class="proj-links">
+          <a href="#" title="GitHub">⬡ Code</a>
+          <a href="#" title="Live">↗ Live</a>
+        </div>
+      </div>
+      <div class="proj-img-wrap">
+        <div class="proj-img proj-img-1"></div>
+        <div class="proj-overlay">
+          <span>View Project</span>
+        </div>
+      </div>
+      <h3>E-Commerce Platform</h3>
+      <p>Website toko online lengkap dengan keranjang belanja, sistem pembayaran, dan dashboard admin.</p>
+      <div class="proj-stack"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+    </div>
+
+    <div class="proj-card glass featured">
+      <div class="proj-badge">Featured</div>
+      <div class="proj-header">
+        <div class="proj-num">02</div>
+        <div class="proj-links">
+          <a href="#" title="GitHub">⬡ Code</a>
+          <a href="#" title="Live">↗ Live</a>
+        </div>
+      </div>
+      <div class="proj-img-wrap">
+        <div class="proj-img proj-img-2"></div>
+        <div class="proj-overlay">
+          <span>View Project</span>
+        </div>
+      </div>
+      <h3>Dashboard Analytics</h3>
+      <p>Dashboard interaktif untuk visualisasi data real-time dengan grafik dan laporan yang dapat dikustomisasi.</p>
+      <div class="proj-stack"><span>Vue.js</span><span>Chart.js</span><span>Express</span></div>
+    </div>
+
+    <div class="proj-card glass">
+      <div class="proj-header">
+        <div class="proj-num">03</div>
+        <div class="proj-links">
+          <a href="#" title="GitHub">⬡ Code</a>
+          <a href="#" title="Live">↗ Live</a>
+        </div>
+      </div>
+      <div class="proj-img-wrap">
+        <div class="proj-img proj-img-3"></div>
+        <div class="proj-overlay">
+          <span>View Project</span>
+        </div>
+      </div>
+      <h3>Portfolio Template</h3>
+      <p>Template portfolio modern dengan animasi smooth, dark theme, dan desain yang fully responsive.</p>
+      <div class="proj-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </div>
+
+    <div class="proj-card glass">
+      <div class="proj-header">
+        <div class="proj-num">04</div>
+        <div class="proj-links">
+          <a href="#" title="GitHub">⬡ Code</a>
+          <a href="#" title="Live">↗ Live</a>
+        </div>
+      </div>
+      <div class="proj-img-wrap">
+        <div class="proj-img proj-img-4"></div>
+        <div class="proj-overlay">
+          <span>View Project</span>
+        </div>
+      </div>
+      <h3>Chat Application</h3>
+      <p>Aplikasi chat real-time dengan fitur room, notifikasi, dan emoji support menggunakan WebSocket.</p>
+      <div class="proj-stack"><span>Socket.io</span><span>React</span><span>Node.js</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section" id="certificates">
+  <div class="section-label">// 05 — SERTIFIKAT & PENGHARGAAN</div>
+  <h2 class="section-title">Prestasi <span>Saya</span></h2>
+  <div class="cert-grid">
+
+    <div class="cert-card glass">
+      <div class="cert-ribbon">🥈 Juara 2</div>
+      <div class="cert-img-wrap">
+        <div class="cert-placeholder" style="display:none">
+          <div class="cert-icon">🏆</div>
+          <p>Upload foto sertifikat</p>
+          <input type="file" class="cert-upload" accept="image/*" onchange="loadCertImg(this, 0)"/>
+          <label>+ Tambah Foto</label>
+        </div>
+        <img class="cert-img" style="display:block;" src="sertifikat_pmr.jpeg" alt="Piagam Penghargaan PMR"/>
+      </div>
+      <div class="cert-info">
+        <h3>Juara 2 Sosio Drama Palang Merah (PMR)</h3>
+        <p>Lomba PMR Tingkat Wira — Mawilaga Asih Muda XIX, Tingkat Jawa Barat. Diselenggarakan oleh Palang Merah Indonesia Provinsi Jawa Barat.</p>
+        <div class="cert-meta"><span>📅 2025</span><span>🏛️ Jawa Barat</span></div>
+      </div>
+    </div>
+
+    <div class="cert-card glass">
+      <div class="cert-ribbon">🥈 Juara 2</div>
+      <div class="cert-img-wrap">
+        <div class="cert-placeholder">
+          
+        </div>
+        <img class="cert-img" style="display:block;" src="WhatsApp Image 2026-03-27 at 07.31.26.jpeg" alt="Piagam PWE E-SPORT"/>
+      </div>
+      <div class="cert-info">
+        <h3>Juara 3 PWE E-SPORT</h3>
+        <p>Turnamen mobile legend online,pada tanggal 25 Febuari 2026</p>
+        <div class="cert-meta"><span>📅 2026</span><span>🏛️ Regional</span></div>
+      </div>
+    </div>
+
+    <div class="cert-card glass">
+      <div class="cert-ribbon">🏅 Certified</div>
+      <div class="cert-img-wrap">
+        <div class="cert-placeholder">
+          <div class="cert-icon">📜</div>
+          <p>Upload foto sertifikat</p>
+          <input type="file" class="cert-upload" accept="image/*" onchange="loadCertImg(this, 2)"/>
+          <label>+ Tambah Foto</label>
+        </div>
+        <img class="cert-img" style="display:none" alt="Sertifikat"/>
+      </div>
+      <div class="cert-info">
+        <h3>Sertifikasi Frontend Developer</h3>
+        <p>Sertifikasi resmi dari bootcamp intensif selama 6 bulan dengan nilai distinction</p>
+        <div class="cert-meta"><span>📅 2023</span><span>🏛️ Bootcamp</span></div>
+      </div>
+    </div>
+
+    <div class="cert-card glass">
+      <div class="cert-ribbon">⭐ Top 10</div>
+      <div class="cert-img-wrap">
+        <div class="cert-placeholder">
+          <div class="cert-icon">🌟</div>
+          <p>Upload foto sertifikat</p>
+          <input type="file" class="cert-upload" accept="image/*" onchange="loadCertImg(this, 3)"/>
+          <label>+ Tambah Foto</label>
+        </div>
+        <img class="cert-img" style="display:none" alt="Sertifikat"/>
+      </div>
+      <div class="cert-info">
+        <h3>Top 10 Coding Challenge</h3>
+        <p>Masuk top 10 besar dalam coding challenge algoritmik tingkat nasional</p>
+        <div class="cert-meta"><span>📅 2023</span><span>🏛️ Nasional</span></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="section-header">
-    <div class="section-title">Kontak</div>
-    <div class="section-line"></div>
-  </div>
-  <div class="contact-grid">
-    <a class="contact-item" href="mailto:email@example.com">
-      <span class="contact-icon">✉</span>
-      <div><div class="contact-label">Email</div><div class="contact-val" contenteditable="true">email@example.com</div></div>
-    </a>
-    <a class="contact-item" href="#">
-      <span class="contact-icon">🔗</span>
-      <div><div class="contact-label">LinkedIn</div><div class="contact-val" contenteditable="true">linkedin.com/in/username</div></div>
-    </a>
-    <a class="contact-item" href="#">
-      <span class="contact-icon">⌨</span>
-      <div><div class="contact-label">GitHub</div><div class="contact-val" contenteditable="true">github.com/username</div></div>
-    </a>
-    <a class="contact-item" href="#">
-      <span class="contact-icon">📱</span>
-      <div><div class="contact-label">WhatsApp / Telegram</div><div class="contact-val" contenteditable="true">+62 8xx xxxx xxxx</div></div>
-    </a>
+<section class="section" id="contact">
+  <div class="section-label">// 06 — KONTAK</div>
+  <h2 class="section-title">Hubungi <span>Saya</span></h2>
+  <div class="contact-wrap">
+    <div class="contact-left glass">
+      <h3>Mari Berkolaborasi</h3>
+      <p>Punya project menarik atau ingin bekerja sama? Jangan ragu untuk menghubungi saya. Saya selalu terbuka untuk peluang baru!</p>
+      <div class="contact-links">
+        <a href="mailto:treecamat@email.com" class="contact-item">
+          <div class="ci-icon">📧</div>
+          <div><div class="ci-label">Email</div><div class="ci-val">treecmaat@email.com</div></div>
+        </a>
+        <a href="#" class="contact-item">
+          <div class="ci-icon">💼</div>
+          <div><div class="ci-label">LinkedIn</div><div class="ci-val">Farell Giekady</div></div>
+        </a>
+        <a href="#" class="contact-item">
+          <div class="ci-icon">🐙</div>
+          <div><div class="ci-label">GitHub</div><div class="ci-val">@relzz29</div></div>
+        </a>
+        <a href="#" class="contact-item">
+          <div class="ci-icon">📸</div>
+          <div><div class="ci-label">Instagram</div><div class="ci-val">@rellajhh29</div></div>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form glass" id="contactForm" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label>Nama</label>
+        <input type="text" placeholder="Nama kamu..." required/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="Email kamu..." required/>
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea rows="5" placeholder="Tulis pesanmu..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary full">Kirim Pesan ↗</button>
+      <div class="form-success" id="formSuccess">✅ Pesan terkirim! Terima kasih.</div>
+    </form>
   </div>
 </section>
 
-<footer>
-  <div>© 2025 — Crafted with ✦ in the rain</div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">FG<span class="dot">.</span></div>
+    <p>Farell Giekady — Web Developer</p>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Farell Giekady. All rights reserved.</span>
+    <span>Made with 💙 & ☔</span>
+  </div>
 </footer>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLightbox()">
-  <div id="lightbox-close">✕ TUTUP</div>
-  <img id="lightbox-img" src="" alt="">
-</div>
-
-<!-- EDIT HINT -->
-<div class="edit-hint">
-  <span>✎ EDITABLE</span><br>
-  Klik teks untuk edit.<br>
-  Upload foto profil & sertifikat.
-</div>
 
 <script src="script.js"></script>
 </body>
