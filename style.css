@@ -192,7 +192,7 @@ input, textarea, button { font-family: var(--font-body); }
   width: 280px;
   height: 340px;
   object-fit: cover;
-  object-position: top;
+  object-position: center 30%;
   border-radius: 50% 50% 45% 45%;
   position: relative;
   z-index: 2;
@@ -420,7 +420,7 @@ input, textarea, button { font-family: var(--font-body); }
 .about-photo {
   width: 220px; height: 270px;
   object-fit: cover;
-  object-position: top;
+  object-position: center 30%;
   border-radius: 12px;
   filter: brightness(0.9) saturate(1.1);
 }
